@@ -3,14 +3,14 @@
 Entrega de bônus do social media. Duas páginas estáticas (HTML, CSS e JS, sem painel, login ou banco), feitas primeiro para o celular. Criado em 09/12/2026. Repositório: `performancevalor/site-carlosroberto`.
 
 ## Páginas
-- `index.html`: apresentação. Capa em vídeo (cabeçalho transparente, menu lateral pela esquerda, que some ao descer), faixa de autoridade com CRECI, "Quem vai te atender", fotos reais do atendimento, vitrine em vídeo, especialidades, tipos de imóvel, como funciona, dúvidas e fechamento em vídeo. Cada tipo de imóvel abre o formulário já preenchido (`formulario.html?tipo=casa|sobrado|apartamento|terreno|litoral`).
+- `index.html`: apresentação. Capa em vídeo (cabeçalho transparente, menu lateral pela esquerda, que some ao descer), faixa de autoridade com CRECI, "Quem vai te atender", fotos reais do atendimento, vitrine em vídeo, especialidades em blocos com ícone, tipos de imóvel, como funciona, dúvidas e fechamento em vídeo. Cada tipo de imóvel abre o formulário já preenchido (`formulario.html?tipo=casa|sobrado|apartamento|terreno|litoral`).
 - `formulario.html`: captura de leads. Formulário por etapas (painel com vídeo no computador, opções com foto no tipo de imóvel) que termina no WhatsApp do Carlos.
 
 ## Formulário (árvore em `JS/formulario.js`, array `PASSOS`)
 1. O que procura: casa, sobrado, apartamento, terreno, litoral ou "ainda não sei".
 2. Detalhe conforme o tipo: dormitórios (casa, sobrado, apartamento), finalidade (terreno) ou uso (litoral).
 3. Como paga: à vista, financiado ou "ainda não sei". **Financiado** abre: já tem entrada? (se sim, valor aproximado) e FGTS.
-4. Permuta: tem imóvel para a troca? (se sim, qual).
+4. Permuta aberta: tem algo para a troca? (sim, não ou talvez). Se sim ou talvez, escolhe o que teria (imóvel, terreno, carro, moto, outro bem) e pode escrever um complemento.
 5. Faixa de valor.
 6. Regiões: sugestões em botões + campo para digitar (obrigatório pelo menos um).
 7. Prazo.
@@ -22,7 +22,7 @@ Respostas guardadas só no aparelho (`localStorage`). Nada vai para servidor. Pa
 Marinho `#10213A`, areia `#C9A25D`, areia clara `#F5F1EA`. Libre Baskerville (títulos) e Inter (texto), hospedadas em `FONTES/` (licença OFL, via Fontsource). Sem verde e preto da Performance Valor.
 
 ## Mídia
-- Fotos do Carlos, de `MATERIAIS\IMAGENS` do cliente: recorte sem fundo `30.png` (capa, só no computador), `13.jpg` ("Quem vai te atender"), `03`, `09`, `10` e `12` (fotos de atendimento). Cada foto aparece uma vez. As fotos 09 e 10 mostram clientes e uma colega: confirmar autorização.
+- Fotos do Carlos, de `MATERIAIS\IMAGENS` do cliente: recorte sem fundo `30.png` ("Quem vai te atender", em arco), `03`, `09`, `10` e `12` (fotos de atendimento). Cada foto aparece uma vez. As fotos 09 e 10 mostram clientes e uma colega: confirmar autorização.
 - Vídeos do acervo `02-CONTEÚDOS\MATERIAIS\I.A\PROJETOS\IMOBILIÁRIO`: capa = AMBIENTES 35; vitrine = AMBIENTES 01, 11, 12, 13, 20 e 32; "Como funciona" = PESSOAS 12; fechamento e painel do formulário = PESSOAS 02. Comprimidos para web (540 a 720 px, sem áudio), tocam só quando aparecem na tela.
 - Tipos de imóvel: imagens AMBIENTES 16, 30, 62, 100 e 106.
 - Tudo do acervo é ambientação (imagens e vídeos gerados), não imóveis nem clientes do Carlos. Sem rótulo de IA no site e nada apresentado como trabalho feito por ele.
@@ -43,3 +43,6 @@ Ele não tem logo. Foi criado um monograma "CJ" em arco (areia sobre marinho): `
 python -m http.server 8765
 ```
 Abrir `http://127.0.0.1:8765/`.
+
+## Cores
+Azul marinho predominante em toda a página, inclusive no formulário (fundo azul, botões e chips preenchendo a linha, sem espaços vazios). Areia só como acento.

@@ -34,16 +34,20 @@
     { id: "fgts", tipo: "unica", quando: function (r) { return r.pagamento === "Financiado"; },
       pergunta: "Você pretende usar o FGTS?", opcoes: ["Sim", "Não", "Não sei"] },
 
-    { id: "permuta", tipo: "unica", pergunta: "Você tem um imóvel para dar na troca (permuta)?",
-      colunas: 2, opcoes: ["Sim", "Não"] },
-    { id: "permuta_qual", tipo: "texto", quando: function (r) { return r.permuta === "Sim"; },
-      pergunta: "Qual imóvel você tem para a troca?", apoio: "Tipo e bairro já ajudam.",
-      placeholder: "Ex.: apartamento de 2 dormitórios no Carrão", pular: "Prefiro explicar no WhatsApp" },
+    { id: "permuta", tipo: "unica", pergunta: "Você tem algo para dar na troca (permuta)?",
+      apoio: "Pode ser imóvel, terreno, carro ou outro bem.", opcoes: ["Sim", "Não", "Talvez, quero avaliar"] },
+    { id: "permuta_itens", tipo: "chips", quando: function (r) { return r.permuta === "Sim" || r.permuta === "Talvez, quero avaliar"; },
+      pergunta: "O que você teria para a troca?", apoio: "Toque em quantos quiser.",
+      sugestoes: function () { return ["Imóvel", "Terreno", "Carro", "Moto", "Outro bem"]; },
+      placeholder: "Conte mais, se quiser" },
 
     { id: "valor", tipo: "unica", pergunta: "Qual faixa de valor você tem em mente?",
       opcoes: ["Até R$ 300 mil", "De R$ 300 mil a R$ 500 mil", "De R$ 500 mil a R$ 1 milhão", "Acima de R$ 1 milhão", "Prefiro conversar sobre isso"] },
 
-    { id: "regiao", tipo: "regiao", pergunta: "Quais regiões você está procurando?" },
+    { id: "regiao", tipo: "chips", pergunta: "Quais regiões você está procurando?", exclusivo: NAO_SEI,
+      apoio: function (r) { return r.tipo === "Imóvel no litoral" ? "Digite a cidade ou praia que você prefere." : "Toque nas sugestões ou digite o que preferir."; },
+      sugestoes: function (r) { return r.tipo === "Imóvel no litoral" ? [] : ["Tatuapé", "Anália Franco", "Carrão", "Vila Formosa", "Itaquera"]; },
+      placeholder: "Digite aqui. Ex.: Penha, Mooca, Itanhaém..." },
 
     { id: "prazo", tipo: "unica", pergunta: "Para quando você pretende comprar?",
       opcoes: ["Nos próximos 3 meses", "Entre 3 e 6 meses", "Daqui a mais de 6 meses", "Estou só pesquisando"] },
@@ -161,50 +165,53 @@
     mostrar(nos, campo);
   }
 
-  function telaRegiao(p) {
-    var litoral = estado.r.tipo === "Imóvel no litoral";
-    var sugestoes = litoral ? [] : ["Tatuapé", "Anália Franco", "Carrão", "Vila Formosa", "Itaquera"];
-    var sel = Array.isArray(estado.r.regiao_chips) ? estado.r.regiao_chips.slice() : [];
-    var texto = typeof estado.r.regiao_texto === "string" ? estado.r.regiao_texto : "";
-    var cab = pergunta(p.pergunta, litoral ? "Digite a cidade ou praia que você prefere." : "Toque nas sugestões ou digite o que preferir.");
+  function telaChips(p) {
+    var sugestoes = p.sugestoes(estado.r);
+    var kc = p.id + "_chips", kt = p.id + "_texto";
+    var sel = Array.isArray(estado.r[kc]) ? estado.r[kc].slice() : [];
+    var texto = typeof estado.r[kt] === "string" ? estado.r[kt] : "";
+    var apoio = typeof p.apoio === "function" ? p.apoio(estado.r) : p.apoio;
+    var cab = pergunta(p.pergunta, apoio);
     var chips = el("div", { "class": "chips" });
     var ok = el("button", { type: "button", "class": "botao", texto: "Continuar" });
-    var campo = el("input", { type: "text", "class": "campo", maxlength: "160", "aria-label": "Digite aqui as regiões",
-      placeholder: litoral ? "Ex.: Itanhaém, Praia Grande..." : "Digite aqui. Ex.: Penha, Mooca..." });
+    var campo = el("input", { type: "text", "class": "campo", maxlength: "160", "aria-label": p.pergunta, placeholder: p.placeholder || "" });
     campo.value = texto;
+    var todos = sugestoes.concat(p.exclusivo ? [p.exclusivo] : []);
 
     function confere() { ok.disabled = !(sel.length || campo.value.trim()); }
     function desenharChips() {
       chips.textContent = "";
-      sugestoes.concat([NAO_SEI]).forEach(function (c) {
+      todos.forEach(function (c) {
         chips.appendChild(el("button", { type: "button", "class": "chip", texto: c,
           "aria-pressed": sel.indexOf(c) > -1 ? "true" : "false",
           onclick: function () {
             var i = sel.indexOf(c);
             if (i > -1) sel.splice(i, 1);
-            else if (c === NAO_SEI) sel = [NAO_SEI];
-            else sel = sel.filter(function (x) { return x !== NAO_SEI; }).concat([c]);
+            else if (c === p.exclusivo) sel = [c];
+            else sel = sel.filter(function (x) { return x !== p.exclusivo; }).concat([c]);
             desenharChips(); confere();
           } }));
       });
     }
     function seguir() {
       if (ok.disabled) return;
-      estado.r.regiao_chips = sel;
-      estado.r.regiao_texto = campo.value.trim();
+      estado.r[kc] = sel;
+      estado.r[kt] = campo.value.trim();
       avancar();
     }
     campo.addEventListener("input", confere);
     campo.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); seguir(); } });
     ok.addEventListener("click", seguir);
     desenharChips(); confere();
-    mostrar(cab.concat([chips, campo, el("div", { "class": "acoes-form" }, [ok])]), cab[0]);
+    var nos = cab.concat(todos.length ? [chips] : []).concat([campo, el("div", { "class": "acoes-form" }, [ok])]);
+    mostrar(nos, cab[0]);
   }
 
   /* ---------- resumo e mensagem ---------- */
-  function regioesTexto() {
-    var partes = (estado.r.regiao_chips || []).slice();
-    if (estado.r.regiao_texto) partes.push(estado.r.regiao_texto);
+  function chipsTexto(id) {
+    if (!passoDe(id)) return "";
+    var partes = (estado.r[id + "_chips"] || []).slice();
+    if (estado.r[id + "_texto"]) partes.push(estado.r[id + "_texto"]);
     return partes.join(", ");
   }
   function linhas() {
@@ -230,13 +237,14 @@
     }
 
     var pe = pega("permuta");
-    if (pe) {
-      var q = pega("permuta_qual");
-      L.push(["Permuta", pe === "Sim" ? "Tem imóvel para troca" + (q ? ": " + q : "") : "Sem permuta"]);
+    if (pe === "Não") L.push(["Permuta", "Sem permuta"]);
+    else if (pe) {
+      var it = chipsTexto("permuta_itens");
+      L.push(["Permuta", (pe === "Sim" ? "Tem algo para a troca" : "Quer avaliar uma troca") + (it ? ": " + it : "")]);
     }
     var val = pega("valor");
     if (val) L.push(["Faixa de valor", val]);
-    var reg = regioesTexto();
+    var reg = chipsTexto("regiao");
     if (reg) L.push(["Regiões", reg]);
     var pz = pega("prazo");
     if (pz) L.push(["Prazo", pz]);
@@ -279,7 +287,7 @@
     voltarBtn.hidden = estado.i === 0;
     if (p.tipo === "unica") telaUnica(p);
     else if (p.tipo === "texto") telaTexto(p);
-    else telaRegiao(p);
+    else telaChips(p);
   }
 
   voltarBtn.addEventListener("click", recuar);
