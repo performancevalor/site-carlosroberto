@@ -68,11 +68,11 @@
 .link:hover{color:var(--areia)}
 .pular{margin-top:8px}
 
-/* chips preenchem cada linha por inteiro */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-.chip{flex:1 1 auto;min-height:48px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);font:500 15px/1 var(--sans);color:var(--branco);cursor:pointer;transition:all .2s;text-align:center}
-.chip:hover{border-color:var(--areia)}
-.chip[aria-pressed="true"]{background:var(--areia);border-color:var(--areia);color:var(--marinho)}
+/* listas de múltipla escolha: linhas iguais, caixinha de marcar à direita */
+.opcoes.multi{margin-top:14px;gap:8px}
+.opcoes.multi .opcao{min-height:54px;padding-top:11px;padding-bottom:11px}
+.opcao.multi::after{border-radius:7px}
+.rotulo-campo{margin:22px 0 8px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.7)}
 
 .resumo{list-style:none;margin:22px 0;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:4px 20px}
 .resumo li{display:grid;gap:3px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.12)}

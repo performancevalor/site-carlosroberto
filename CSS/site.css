@@ -159,9 +159,9 @@ section h2{font-size:clamp(32px,8vw,52px);margin:12px 0 18px;text-wrap:balance}
 .blocos svg{width:36px;height:36px;color:var(--areia);margin-bottom:auto}
 .blocos b{font:400 20px/1.2 var(--serif)}
 .blocos span{font-size:13px;color:rgba(255,255,255,.7)}
-.regioes{margin-top:30px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.regioes p{width:100%;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);margin-bottom:4px}
-.regioes em{flex:1 1 auto;text-align:center;font-style:normal;font-size:14px;font-weight:500;padding:11px 16px;border-radius:999px;background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
+.regioes{margin-top:30px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.regioes p{grid-column:1/-1;font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);margin-bottom:2px}
+.regioes em{display:flex;align-items:center;justify-content:center;min-height:50px;text-align:center;font-style:normal;font-size:15px;font-weight:500;padding:0 12px;border-radius:14px;background:var(--branco);box-shadow:inset 0 0 0 1px var(--linha)}
 
 /* tipos de imóvel */
 
@@ -252,6 +252,7 @@ section h2{font-size:clamp(32px,8vw,52px);margin:12px 0 18px;text-wrap:balance}
   .cartao-video{width:300px}
   .setas{display:flex}
   .blocos{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .regioes{grid-template-columns:repeat(6,minmax(0,1fr))}
   .blocos li{min-height:220px}
   .tipos .grade{grid-template-columns:repeat(5,1fr);gap:16px}
   .tipo:last-child{grid-column:auto;aspect-ratio:3/4}

@@ -39,7 +39,7 @@
     { id: "permuta_itens", tipo: "chips", quando: function (r) { return r.permuta === "Sim" || r.permuta === "Talvez, quero avaliar"; },
       pergunta: "O que você teria para a troca?", apoio: "Toque em quantos quiser.",
       sugestoes: function () { return ["Imóvel", "Terreno", "Carro", "Moto", "Outro bem"]; },
-      placeholder: "Conte mais, se quiser" },
+      placeholder: "Conte mais, se quiser", rotuloCampo: "Quer detalhar? (opcional)" },
 
     { id: "valor", tipo: "unica", pergunta: "Qual faixa de valor você tem em mente?",
       opcoes: ["Até R$ 300 mil", "De R$ 300 mil a R$ 500 mil", "De R$ 500 mil a R$ 1 milhão", "Acima de R$ 1 milhão", "Prefiro conversar sobre isso"] },
@@ -47,7 +47,7 @@
     { id: "regiao", tipo: "chips", pergunta: "Quais regiões você está procurando?", exclusivo: NAO_SEI,
       apoio: function (r) { return r.tipo === "Imóvel no litoral" ? "Digite a cidade ou praia que você prefere." : "Toque nas sugestões ou digite o que preferir."; },
       sugestoes: function (r) { return r.tipo === "Imóvel no litoral" ? [] : ["Tatuapé", "Anália Franco", "Carrão", "Vila Formosa", "Itaquera"]; },
-      placeholder: "Digite aqui. Ex.: Penha, Mooca, Itanhaém..." },
+      placeholder: "Ex.: Penha, Mooca, Itanhaém", rotuloCampo: "Outra região? Digite aqui" },
 
     { id: "prazo", tipo: "unica", pergunta: "Para quando você pretende comprar?",
       opcoes: ["Nos próximos 3 meses", "Entre 3 e 6 meses", "Daqui a mais de 6 meses", "Estou só pesquisando"] },
@@ -172,7 +172,7 @@
     var texto = typeof estado.r[kt] === "string" ? estado.r[kt] : "";
     var apoio = typeof p.apoio === "function" ? p.apoio(estado.r) : p.apoio;
     var cab = pergunta(p.pergunta, apoio);
-    var chips = el("div", { "class": "chips" });
+    var chips = el("div", { "class": "opcoes multi" });
     var ok = el("button", { type: "button", "class": "botao", texto: "Continuar" });
     var campo = el("input", { type: "text", "class": "campo", maxlength: "160", "aria-label": p.pergunta, placeholder: p.placeholder || "" });
     campo.value = texto;
@@ -182,7 +182,7 @@
     function desenharChips() {
       chips.textContent = "";
       todos.forEach(function (c) {
-        chips.appendChild(el("button", { type: "button", "class": "chip", texto: c,
+        chips.appendChild(el("button", { type: "button", "class": "opcao multi", texto: c,
           "aria-pressed": sel.indexOf(c) > -1 ? "true" : "false",
           onclick: function () {
             var i = sel.indexOf(c);
@@ -203,7 +203,8 @@
     campo.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); seguir(); } });
     ok.addEventListener("click", seguir);
     desenharChips(); confere();
-    var nos = cab.concat(todos.length ? [chips] : []).concat([campo, el("div", { "class": "acoes-form" }, [ok])]);
+    var rotulo = el("p", { "class": "rotulo-campo", texto: p.rotuloCampo || "Outra opção? Digite aqui" });
+    var nos = cab.concat(todos.length ? [chips] : []).concat([rotulo, campo, el("div", { "class": "acoes-form" }, [ok])]);
     mostrar(nos, cab[0]);
   }
 

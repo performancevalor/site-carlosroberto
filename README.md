@@ -45,4 +45,4 @@ python -m http.server 8765
 Abrir `http://127.0.0.1:8765/`.
 
 ## Cores
-Azul marinho predominante em toda a página, inclusive no formulário (fundo azul, botões e chips preenchendo a linha, sem espaços vazios). Areia só como acento.
+Azul marinho predominante em toda a página, inclusive no formulário (fundo azul). Múltipla escolha (permuta e regiões) é lista de linhas iguais com caixinha de marcar; as regiões da home ficam em grade 2×3 (6 em uma linha no computador). Nada de botões de larguras diferentes. Areia só como acento.
