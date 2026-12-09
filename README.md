@@ -46,3 +46,6 @@ Abrir `http://127.0.0.1:8765/`.
 
 ## Cores
 Azul marinho predominante em toda a página, inclusive no formulário (fundo azul). Múltipla escolha (permuta e regiões) é lista de linhas iguais com caixinha de marcar; as regiões da home ficam em grade 2×3 (6 em uma linha no computador). Nada de botões de larguras diferentes. Areia só como acento.
+
+## Mensagem do WhatsApp
+Saudação com o nome no topo ("Olá, Carlos! Meu nome é *Nome* e vim pelo seu site..."), depois a "MINHA FICHA" com um bloco por campo (emoji + título em negrito, resposta na linha de baixo, linha em branco entre blocos) e fecho de agradecimento. Montada em `mensagem()` no `JS/formulario.js`.

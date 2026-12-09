@@ -251,10 +251,17 @@
     if (pz) L.push(["Prazo", pz]);
     return L;
   }
+  var EMOJI = { "Procuro": "\uD83C\uDFE0", "Pagamento": "\uD83D\uDCB3", "Permuta": "\uD83D\uDD04",
+    "Faixa de valor": "\uD83D\uDCB0", "Regiões": "\uD83D\uDCCD", "Prazo": "\u23F0", "Nome": "\uD83D\uDC64" };
   function mensagem(nome) {
-    var t = "Olá, Carlos! Vim pelo seu site e quero ajuda para encontrar um imóvel.\n\n";
-    linhas().forEach(function (l) { t += "*" + l[0] + ":* " + l[1] + "\n"; });
-    return t + "\nMeu nome é " + nome + ".";
+    var linha = "\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501";
+    var t = "Olá, Carlos! \uD83D\uDC4B\n" +
+      "Meu nome é *" + nome + "* e vim pelo seu site. Gostaria de ajuda para encontrar o meu imóvel.\n\n" +
+      linha + "\n\uD83D\uDCCB *MINHA FICHA*\n" + linha + "\n\n";
+    linhas().forEach(function (l) {
+      t += (EMOJI[l[0]] || "\u25AA\uFE0F") + " *" + l[0] + "*\n" + l[1] + "\n\n";
+    });
+    return t + linha + "\n\u2705 Aguardo o seu retorno. Obrigado!";
   }
 
   function telaResumo() {
