@@ -49,8 +49,8 @@
       sugestoes: function (r) { return r.tipo === "Imóvel no litoral" ? [] : ["Tatuapé", "Anália Franco", "Carrão", "Vila Formosa", "Itaquera"]; },
       placeholder: "Ex.: Penha, Mooca, Itanhaém", rotuloCampo: "Outra região? Digite aqui" },
 
-    { id: "prazo", tipo: "unica", pergunta: "Para quando você pretende comprar?",
-      opcoes: ["Nos próximos 3 meses", "Entre 3 e 6 meses", "Daqui a mais de 6 meses", "Estou só pesquisando"] },
+    { id: "prazo", tipo: "unica", pergunta: "Para quando você quer comprar?",
+      opcoes: ["O quanto antes, ainda esta semana", "Ainda este mês", "Em até 3 meses", "Entre 3 e 6 meses", "Daqui a mais de 6 meses", "Estou só pesquisando"] },
 
     { id: "nome", tipo: "texto", obrigatorio: true, autocompletar: "name",
       pergunta: "Para finalizar, qual é o seu nome?", apoio: "É assim que o Carlos vai te chamar na conversa.",
