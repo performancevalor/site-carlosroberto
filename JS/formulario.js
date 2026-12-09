@@ -104,6 +104,7 @@
   function mostrar(nos, foco) {
     tela.textContent = "";
     nos.forEach(function (n) { if (n) tela.appendChild(n); });
+    tela.classList.remove("passo"); void tela.offsetWidth; tela.classList.add("passo");
     if (foco) foco.focus({ preventScroll: false });
     window.scrollTo({ top: 0, behavior: "auto" });
   }
@@ -111,18 +112,27 @@
   function recuar() { if (estado.i > 0) { estado.i -= 1; salvar(); desenhar(); } }
 
   /* ---------- tipos de passo ---------- */
+  var FOTOS = { "Casa": "MIDIA/tipo-casa.jpg", "Sobrado": "MIDIA/tipo-sobrado.jpg", "Apartamento": "MIDIA/tipo-apartamento.jpg",
+    "Terreno": "MIDIA/tipo-terreno.jpg", "Imóvel no litoral": "MIDIA/tipo-litoral.jpg" };
+
   function telaUnica(p) {
     var cab = pergunta(p.pergunta, p.apoio);
-    var lista = el("div", { "class": "opcoes" + (p.colunas === 2 ? " duas" : "") });
+    var comFoto = p.id === "tipo";
+    var lista = el("div", { "class": "opcoes" + (comFoto ? " fotos" : p.colunas === 2 ? " duas" : "") });
     p.opcoes.forEach(function (o) {
-      lista.appendChild(el("button", {
-        type: "button", "class": "opcao", "aria-pressed": estado.r[p.id] === o ? "true" : "false", texto: o,
+      var foto = comFoto && FOTOS[o];
+      var b = el("button", {
+        type: "button", "class": "opcao" + (foto ? " foto" : "") + (comFoto && !foto ? " largo" : ""),
+        "aria-pressed": estado.r[p.id] === o ? "true" : "false",
         onclick: function () {
           if (p.id === "tipo" && estado.r.tipo !== o) delete estado.r.detalhe;
           estado.r[p.id] = o;
-          setTimeout(avancar, 160);
+          Array.prototype.forEach.call(lista.children, function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); });
+          setTimeout(avancar, 220);
         }
-      }));
+      }, foto ? [el("img", { src: foto, alt: "", loading: "lazy" }), el("span", { texto: o === "Imóvel no litoral" ? "Litoral" : o })] : []);
+      if (!foto) b.textContent = o;
+      lista.appendChild(b);
     });
     mostrar(cab.concat([lista]), cab[0]);
   }
@@ -273,6 +283,13 @@
   }
 
   voltarBtn.addEventListener("click", recuar);
+
+  // vídeo do painel lateral: só no computador (no celular fica a imagem)
+  var vl = document.querySelector(".lateral-video");
+  if (vl && window.matchMedia("(min-width: 900px)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    vl.src = vl.getAttribute("data-src");
+    var pp = vl.play(); if (pp && pp.catch) pp.catch(function () {});
+  }
 
   /* ---------- início: ?tipo=casa já preenche o tipo e pula a primeira pergunta ---------- */
   carregar();

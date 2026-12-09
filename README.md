@@ -3,8 +3,8 @@
 Entrega de bônus do social media. Duas páginas estáticas (HTML, CSS e JS, sem painel, login ou banco), feitas primeiro para o celular. Criado em 09/12/2026. Repositório: `performancevalor/site-carlosroberto`.
 
 ## Páginas
-- `index.html`: apresentação. Capa com CRECI, faixa de autoridade, quem é o Carlos, especialidades, tipos de imóvel, como funciona, dúvidas e fechamento. Cada tipo de imóvel abre o formulário já preenchido (`formulario.html?tipo=casa|sobrado|apartamento|terreno|litoral`).
-- `formulario.html`: captura de leads. Formulário por etapas que termina no WhatsApp do Carlos.
+- `index.html`: apresentação. Capa em vídeo (cabeçalho transparente, menu lateral pela esquerda, que some ao descer), faixa de autoridade com CRECI, "Quem vai te atender", fotos reais do atendimento, vitrine em vídeo, especialidades, tipos de imóvel, como funciona, dúvidas e fechamento em vídeo. Cada tipo de imóvel abre o formulário já preenchido (`formulario.html?tipo=casa|sobrado|apartamento|terreno|litoral`).
+- `formulario.html`: captura de leads. Formulário por etapas (painel com vídeo no computador, opções com foto no tipo de imóvel) que termina no WhatsApp do Carlos.
 
 ## Formulário (árvore em `JS/formulario.js`, array `PASSOS`)
 1. O que procura: casa, sobrado, apartamento, terreno, litoral ou "ainda não sei".
@@ -22,8 +22,10 @@ Respostas guardadas só no aparelho (`localStorage`). Nada vai para servidor. Pa
 Marinho `#10213A`, areia `#C9A25D`, areia clara `#F5F1EA`. Libre Baskerville (títulos) e Inter (texto), hospedadas em `FONTES/` (licença OFL, via Fontsource). Sem verde e preto da Performance Valor.
 
 ## Mídia
-- Fotos do Carlos: `MATERIAIS\IMAGENS` do cliente (recorte `30.png` na capa, `01.jpg` recortada em "Quem vai te atender").
-- Tipos de imóvel e vídeo de fechamento: acervo central `02-CONTEÚDOS\MATERIAIS\I.A\PROJETOS\IMOBILIÁRIO\AMBIENTES` (imagens 16, 30, 62, 100 e 106; vídeo 18). Imagens ilustrativas de ambiente, não são imóveis do Carlos. Nenhum rótulo de IA no site, e nada apresentado como trabalho feito por ele.
+- Fotos do Carlos, de `MATERIAIS\IMAGENS` do cliente: recorte sem fundo `30.png` (capa, só no computador), `13.jpg` ("Quem vai te atender"), `03`, `09`, `10` e `12` (fotos de atendimento). Cada foto aparece uma vez. As fotos 09 e 10 mostram clientes e uma colega: confirmar autorização.
+- Vídeos do acervo `02-CONTEÚDOS\MATERIAIS\I.A\PROJETOS\IMOBILIÁRIO`: capa = AMBIENTES 35; vitrine = AMBIENTES 01, 11, 12, 13, 20 e 32; "Como funciona" = PESSOAS 12; fechamento e painel do formulário = PESSOAS 02. Comprimidos para web (540 a 720 px, sem áudio), tocam só quando aparecem na tela.
+- Tipos de imóvel: imagens AMBIENTES 16, 30, 62, 100 e 106.
+- Tudo do acervo é ambientação (imagens e vídeos gerados), não imóveis nem clientes do Carlos. Sem rótulo de IA no site e nada apresentado como trabalho feito por ele.
 
 ## Capa do link e favicon
 Ele não tem logo. Foi criado um monograma "CJ" em arco (areia sobre marinho): `capa-link.jpg` (1200×630, monograma inteiro no quadrado central), `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icone-192.png`, `icone-512.png`. Trocar quando houver logo.

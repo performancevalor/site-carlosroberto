@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carlos Jr Thevez · Corretor de imóveis na Zona Leste de São Paulo</title>
 <meta name="description" content="Carlos Jr Thevez, corretor de imóveis (CRECI 72.591-F) na Zona Leste de São Paulo. Casas, sobrados, apartamentos, terrenos e imóveis no litoral. Conte o que você procura e receba atendimento direto.">
-<meta name="theme-color" content="#10213A">
+<meta name="theme-color" content="#0A1626">
 <link rel="canonical" href="./">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -19,36 +19,63 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="FONTES/libre-baskerville-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="MIDIA/hero-poster.jpg" as="image">
+<script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="CSS/site.css">
 </head>
 <body>
 
-<header class="topo">
+<!-- topo e menu lateral -->
+<header class="topo" id="topo">
   <div class="contido">
-    <a class="marca" href="./" aria-label="Carlos Jr Thevez, início">
-      <b>Carlos Jr Thevez</b>
-      <span>Corretor de imóveis</span>
-    </a>
+    <div class="topo-esq">
+      <button class="menu-btn" id="abrir-menu" type="button" aria-label="Abrir menu" aria-controls="gaveta" aria-expanded="false"><i></i><i></i></button>
+      <a class="marca" href="./" aria-label="Carlos Jr Thevez, início">
+        <b>Carlos Jr Thevez</b>
+        <span>Corretor de imóveis</span>
+      </a>
+    </div>
     <a class="botao pequeno" href="formulario.html">Quero meu imóvel</a>
   </div>
 </header>
 
+<div class="gaveta" id="gaveta" aria-hidden="true">
+  <div class="gaveta-fundo" data-fechar></div>
+  <nav aria-label="Menu principal">
+    <button class="fechar" type="button" data-fechar aria-label="Fechar menu">×</button>
+    <ul>
+      <li><a href="#sobre" data-fechar>Quem sou</a></li>
+      <li><a href="#perto" data-fechar>Atendimento</a></li>
+      <li><a href="#imoveis" data-fechar>Imóveis</a></li>
+      <li><a href="#como" data-fechar>Como funciona</a></li>
+      <li><a href="#duvidas" data-fechar>Dúvidas</a></li>
+    </ul>
+    <a class="botao" href="formulario.html">Quero encontrar meu imóvel</a>
+    <small>Carlos Jr Thevez · CRECI 72.591-F</small>
+  </nav>
+</div>
+
 <main>
 
-<!-- 1. Capa: autoridade logo no primeiro olhar -->
-<section class="capa escuro" style="padding-bottom:0">
+<!-- 1. Capa em vídeo: autoridade logo no primeiro olhar -->
+<section class="hero">
+  <video autoplay muted loop playsinline preload="auto" poster="MIDIA/hero-poster.jpg" aria-hidden="true" tabindex="-1">
+    <source src="MIDIA/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-sombra"></div>
   <div class="contido">
-    <div class="texto">
+    <div class="hero-texto">
       <p class="rotulo">Corretor de imóveis · CRECI 72.591-F</p>
       <h1>Do primeiro imóvel ao <em>patrimônio</em></h1>
       <p class="lide">Atendimento direto com Carlos Jr Thevez para quem quer comprar casa, sobrado, apartamento ou terreno com clareza e acompanhamento em cada etapa.</p>
       <div class="acoes">
-        <a class="botao" href="formulario.html">Quero encontrar meu imóvel</a>
+        <a class="botao" href="formulario.html">Quero encontrar meu imóvel <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="botao vazado" href="#sobre">Conhecer o Carlos</a>
       </div>
+      <p class="selo"><b>Zona Leste de São Paulo</b> · Tatuapé, Anália Franco, Carrão, Vila Formosa e Itaquera</p>
     </div>
-    <div class="arco">
-      <img src="MIDIA/carlos-hero.webp" width="722" height="999" alt="Carlos Jr Thevez, corretor de imóveis, de braços cruzados e camisa branca">
+    <div class="hero-carlos">
+      <img src="MIDIA/carlos-hero.webp" width="722" height="999" loading="lazy" alt="Carlos Jr Thevez, corretor de imóveis, de braços cruzados e camisa branca">
     </div>
   </div>
 </section>
@@ -58,7 +85,7 @@
     <ul>
       <li><b>CRECI 72.591-F</b>Corretor de imóveis</li>
       <li><b>Diretor de Vendas</b>UP House Empreendimentos, no Tatuapé</li>
-      <li><b>Zona Leste de São Paulo</b>Tatuapé, Anália Franco, Carrão, Vila Formosa e Itaquera</li>
+      <li><b>Zona Leste de São Paulo</b>Atuação principal</li>
       <li><b>Do popular ao alto padrão</b>Revenda, lançamentos e litoral</li>
     </ul>
   </div>
@@ -67,70 +94,119 @@
 <!-- 2. Quem é o Carlos -->
 <section class="sobre" id="sobre">
   <div class="contido">
-    <div class="foto">
-      <img src="MIDIA/carlos-sobre.jpg" width="807" height="1009" loading="lazy" alt="Retrato de Carlos Jr Thevez ao lado de um quadro com a palavra Execução">
+    <div class="quadro rv">
+      <div class="foto"><img src="MIDIA/carlos-sobre.jpg" width="860" height="1075" loading="lazy" alt="Carlos Jr Thevez em uma cobertura, de camisa azul, explicando com as mãos"></div>
+      <div class="selo-creci"><small>Registro</small><b>CRECI 72.591-F</b></div>
     </div>
     <div>
-      <p class="rotulo">Quem vai te atender</p>
-      <h2>Quem compra bem, começa conversando com quem entende</h2>
-      <p>Sou <strong>Carlos Jr Thevez</strong>, corretor de imóveis (CRECI 72.591-F) e diretor de vendas na UP House Empreendimentos, no Tatuapé.</p>
-      <p>Atendo quem quer sair do aluguel, mudar de padrão ou investir em patrimônio. Meu trabalho é <strong>facilitar a sua aquisição e a ampliação do seu patrimônio</strong>, explicando cada etapa de forma clara, sem pressa e sem promessa que eu não possa cumprir.</p>
-      <a class="botao" href="formulario.html">Falar com o Carlos</a>
+      <p class="rotulo rv">Quem vai te atender</p>
+      <h2 class="rv d1">Quem compra bem começa conversando com quem entende</h2>
+      <blockquote class="rv d2">Facilitamos a sua aquisição e a ampliação do seu patrimônio.</blockquote>
+      <p class="rv">Sou <strong>Carlos Jr Thevez</strong>, corretor de imóveis e diretor de vendas na UP House Empreendimentos, no Tatuapé.</p>
+      <p class="rv">Atendo quem quer sair do aluguel, mudar de padrão ou investir em patrimônio. Explico cada etapa de forma clara, sem pressa e sem promessa que eu não possa cumprir.</p>
+      <a class="botao rv" href="formulario.html">Falar com o Carlos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
-<!-- 3. O que ele vende -->
-<section class="especialidades">
+<!-- 3. Prova visual: atendimento de perto -->
+<section class="perto" id="perto">
   <div class="contido">
-    <p class="rotulo">Onde posso te ajudar</p>
-    <h2>Do primeiro imóvel ao alto padrão</h2>
-    <ul class="lista">
-      <li><b>Revenda popular e média</b><span>Casas, sobrados e apartamentos prontos para morar.</span></li>
-      <li><b>Lançamentos</b><span>Empreendimentos em fase de lançamento, com construtoras parceiras.</span></li>
-      <li><b>Médio-alto e alto padrão</b><span>Plantas amplas e imóveis decorados nos bairros nobres da Zona Leste.</span></li>
-      <li><b>Litoral</b><span>Imóveis para lazer da família ou para gerar renda.</span></li>
-    </ul>
-    <p class="regioes"><b>Onde atuo:</b> Tatuapé, Anália Franco, Carrão, Vila Formosa, Itaquera e outras regiões da Zona Leste de São Paulo.</p>
+    <p class="rotulo rv">No dia a dia</p>
+    <h2 class="rv d1">Atendimento de perto, do estande à assinatura</h2>
+    <p class="intro rv d2">Cada cliente é acompanhado de ponta a ponta: da primeira conversa até a assinatura do contrato.</p>
+  </div>
+  <div class="trilho rv">
+    <figure class="foto-card"><img src="MIDIA/g-estande.jpg" width="720" height="1280" loading="lazy" alt="Carlos explicando um empreendimento, de camisa branca"><figcaption><b>No estande</b>Explicando cada detalhe do empreendimento</figcaption></figure>
+    <figure class="foto-card"><img src="MIDIA/g-contrato.jpg" width="720" height="736" loading="lazy" alt="Carlos assinando contrato com um cliente"><figcaption><b>Na assinatura</b>Contrato revisado junto com o cliente</figcaption></figure>
+    <figure class="foto-card"><img src="MIDIA/g-plantao.jpg" width="720" height="761" loading="lazy" alt="Carlos atendendo clientes no plantão de vendas"><figcaption><b>No plantão</b>Atendimento direto, sem intermediários</figcaption></figure>
+    <figure class="foto-card"><img src="MIDIA/g-rua.jpg" width="720" height="1120" loading="lazy" alt="Carlos sorrindo na rua"><figcaption><b>No bairro</b>Quem conhece a região onde você quer morar</figcaption></figure>
   </div>
 </section>
 
-<!-- 4. Tipos de imóvel (leva ao formulário já com o tipo escolhido) -->
+<!-- 4. Vitrine em vídeo -->
+<section class="vitrine" id="imoveis">
+  <div class="contido cabeca">
+    <div>
+      <p class="rotulo rv">Imóveis</p>
+      <h2 class="rv d1">Um imóvel para cada fase da vida</h2>
+      <p class="intro rv d2">Casas, apartamentos, lançamentos e opções para lazer e renda. Você conta o que procura e o Carlos apresenta o que faz sentido.</p>
+    </div>
+    <div class="setas" aria-hidden="true">
+      <button type="button" data-seta="-1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" data-seta="1" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </div>
+  <div class="trilho" id="trilho-video">
+    <div class="cartao-video"><video muted loop playsinline preload="none" poster="MIDIA/vit-casa.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/vit-casa.mp4" type="video/mp4"></video><span>Casas</span></div>
+    <div class="cartao-video"><video muted loop playsinline preload="none" poster="MIDIA/vit-varanda.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/vit-varanda.mp4" type="video/mp4"></video><span>Varandas para receber</span></div>
+    <div class="cartao-video"><video muted loop playsinline preload="none" poster="MIDIA/vit-suite.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/vit-suite.mp4" type="video/mp4"></video><span>Suítes</span></div>
+    <div class="cartao-video"><video muted loop playsinline preload="none" poster="MIDIA/vit-rooftop.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/vit-rooftop.mp4" type="video/mp4"></video><span>Áreas de lazer</span></div>
+    <div class="cartao-video"><video muted loop playsinline preload="none" poster="MIDIA/vit-torre.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/vit-torre.mp4" type="video/mp4"></video><span>Lançamentos</span></div>
+    <div class="cartao-video"><video muted loop playsinline preload="none" poster="MIDIA/vit-predio.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/vit-predio.mp4" type="video/mp4"></video><span>Apartamentos</span></div>
+  </div>
+</section>
+
+<!-- 5. Onde ajuda -->
+<section class="espec">
+  <div class="contido">
+    <p class="rotulo rv">Onde posso te ajudar</p>
+    <h2 class="rv d1">Do primeiro imóvel ao alto padrão</h2>
+    <ul class="lista">
+      <li class="rv"><span class="n">01</span><b>Revenda popular e média</b><span>Casas, sobrados e apartamentos prontos para morar.</span></li>
+      <li class="rv d1"><span class="n">02</span><b>Lançamentos</b><span>Empreendimentos em fase de lançamento, com construtoras parceiras.</span></li>
+      <li class="rv"><span class="n">03</span><b>Médio-alto e alto padrão</b><span>Plantas amplas e imóveis decorados nos bairros nobres da Zona Leste.</span></li>
+      <li class="rv d1"><span class="n">04</span><b>Litoral</b><span>Imóveis para lazer da família ou para gerar renda.</span></li>
+    </ul>
+    <div class="regioes rv">
+      <p>Onde atuo</p>
+      <em>Tatuapé</em><em>Anália Franco</em><em>Carrão</em><em>Vila Formosa</em><em>Itaquera</em><em>Litoral</em>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Tipos de imóvel -->
 <section class="tipos">
   <div class="contido">
-    <p class="rotulo">Seu próximo passo</p>
-    <h2>O que você está procurando?</h2>
-    <p class="intro">Escolha o tipo de imóvel e responda algumas perguntas rápidas. O Carlos recebe tudo pronto no WhatsApp.</p>
-    <div class="grade">
-      <a class="tipo" href="formulario.html?tipo=casa"><img src="MIDIA/tipo-casa.jpg" width="720" height="960" loading="lazy" alt=""><span>Casa</span></a>
-      <a class="tipo" href="formulario.html?tipo=sobrado"><img src="MIDIA/tipo-sobrado.jpg" width="720" height="960" loading="lazy" alt=""><span>Sobrado</span></a>
-      <a class="tipo" href="formulario.html?tipo=apartamento"><img src="MIDIA/tipo-apartamento.jpg" width="720" height="960" loading="lazy" alt=""><span>Apartamento</span></a>
-      <a class="tipo" href="formulario.html?tipo=terreno"><img src="MIDIA/tipo-terreno.jpg" width="720" height="960" loading="lazy" alt=""><span>Terreno</span></a>
-      <a class="tipo" href="formulario.html?tipo=litoral"><img src="MIDIA/tipo-litoral.jpg" width="720" height="960" loading="lazy" alt=""><span>Litoral</span></a>
+    <p class="rotulo rv">Seu próximo passo</p>
+    <h2 class="rv d1">O que você está procurando?</h2>
+    <p class="intro rv d2">Escolha o tipo de imóvel e responda algumas perguntas rápidas. O Carlos recebe tudo pronto no WhatsApp.</p>
+    <div class="grade rv">
+      <a class="tipo" href="formulario.html?tipo=casa"><img src="MIDIA/tipo-casa.jpg" width="720" height="960" loading="lazy" alt=""><span>Casa <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tipo" href="formulario.html?tipo=sobrado"><img src="MIDIA/tipo-sobrado.jpg" width="720" height="960" loading="lazy" alt=""><span>Sobrado <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tipo" href="formulario.html?tipo=apartamento"><img src="MIDIA/tipo-apartamento.jpg" width="720" height="960" loading="lazy" alt=""><span>Apartamento <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tipo" href="formulario.html?tipo=terreno"><img src="MIDIA/tipo-terreno.jpg" width="720" height="960" loading="lazy" alt=""><span>Terreno <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="tipo" href="formulario.html?tipo=litoral"><img src="MIDIA/tipo-litoral.jpg" width="720" height="960" loading="lazy" alt=""><span>Litoral <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
-    <div class="fecha"><a class="botao" href="formulario.html">Ainda não sei, quero ajuda</a></div>
+    <div class="fecha rv"><a class="botao escuro-bt" href="formulario.html">Ainda não sei, quero ajuda</a></div>
   </div>
 </section>
 
-<!-- 5. Como funciona -->
-<section class="passos escuro">
+<!-- 7. Como funciona -->
+<section class="como escuro" id="como">
   <div class="contido">
-    <p class="rotulo">Como funciona</p>
-    <h2>Simples e sem compromisso</h2>
-    <p class="intro">Em poucos toques você conta o que precisa, e a conversa já começa no ponto certo.</p>
-    <ol>
-      <li><span class="n">1</span><div><b>Você responde</b><span>Tipo de imóvel, forma de pagamento, região e prazo. Leva cerca de um minuto.</span></div></li>
-      <li><span class="n">2</span><div><b>Chega tudo pronto para o Carlos</b><span>Suas respostas viram uma mensagem organizada no WhatsApp dele.</span></div></li>
-      <li><span class="n">3</span><div><b>Atendimento direto</b><span>O Carlos analisa o seu caso e retorna com as opções que fazem sentido para você.</span></div></li>
-    </ol>
+    <div class="visita rv">
+      <video autoplay muted loop playsinline preload="none" poster="MIDIA/visita.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/visita.mp4" type="video/mp4"></video>
+    </div>
+    <div>
+      <p class="rotulo rv">Como funciona</p>
+      <h2 class="rv d1">Simples e sem compromisso</h2>
+      <p class="intro rv d2">Em poucos toques você conta o que precisa, e a conversa já começa no ponto certo.</p>
+      <ol>
+        <li class="rv"><span class="n">1</span><div><b>Você responde</b><span>Tipo de imóvel, forma de pagamento, região e prazo. Leva cerca de um minuto.</span></div></li>
+        <li class="rv"><span class="n">2</span><div><b>Chega tudo pronto para o Carlos</b><span>Suas respostas viram uma mensagem organizada no WhatsApp dele.</span></div></li>
+        <li class="rv"><span class="n">3</span><div><b>Atendimento direto</b><span>O Carlos analisa o seu caso e retorna com as opções que fazem sentido para você.</span></div></li>
+      </ol>
+      <a class="botao rv" href="formulario.html">Começar agora <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
   </div>
 </section>
 
-<!-- 6. Dúvidas / objeções -->
-<section class="duvidas">
+<!-- 8. Dúvidas / objeções -->
+<section class="duvidas" id="duvidas">
   <div class="contido">
-    <p class="rotulo">Dúvidas comuns</p>
-    <h2>Antes de começar</h2>
+    <p class="rotulo rv">Dúvidas comuns</p>
+    <h2 class="rv d1">Antes de começar</h2>
     <details>
       <summary>Preciso ter dinheiro de entrada?</summary>
       <p>Depende do imóvel, da forma de pagamento e da análise de crédito. No formulário você informa o que já tem separado, e o Carlos explica as possibilidades no atendimento.</p>
@@ -154,16 +230,14 @@
   </div>
 </section>
 
-<!-- 7. Fechamento -->
-<section class="fecho escuro">
-  <video autoplay muted loop playsinline preload="none" poster="MIDIA/fecho-poster.jpg" aria-hidden="true" tabindex="-1">
-    <source src="MIDIA/fecho.mp4" type="video/mp4">
-  </video>
+<!-- 9. Fechamento em vídeo -->
+<section class="fecho">
+  <video muted loop playsinline preload="none" poster="MIDIA/fecho-poster.jpg" aria-hidden="true" tabindex="-1"><source src="MIDIA/fecho.mp4" type="video/mp4"></video>
   <div class="contido">
-    <p class="rotulo">Vamos começar?</p>
-    <h2>Conte o que você procura e receba atendimento direto</h2>
-    <p>Sem compromisso. Em cerca de um minuto, o Carlos já recebe o seu pedido organizado.</p>
-    <a class="botao" href="formulario.html">Responder em 1 minuto</a>
+    <p class="rotulo rv">Vamos começar?</p>
+    <h2 class="rv d1">O primeiro passo é uma conversa</h2>
+    <p class="rv d2">Sem compromisso. Em cerca de um minuto, o Carlos já recebe o seu pedido organizado.</p>
+    <a class="botao rv d3" href="formulario.html">Responder em 1 minuto <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </section>
 
@@ -171,9 +245,20 @@
 
 <footer class="rodape">
   <div class="contido">
-    <b>Carlos Jr Thevez</b>
-    <p>Corretor de imóveis · CRECI 72.591-F</p>
-    <p>Diretor de Vendas na UP House Empreendimentos · Tatuapé, São Paulo</p>
+    <div>
+      <b>Carlos Jr Thevez</b>
+      <p>Corretor de imóveis · CRECI 72.591-F</p>
+      <p>Diretor de Vendas na UP House Empreendimentos</p>
+    </div>
+    <div>
+      <p>Tatuapé, São Paulo</p>
+      <p>Zona Leste de São Paulo e litoral</p>
+    </div>
+    <div>
+      <p><a href="#sobre">Quem sou</a></p>
+      <p><a href="#imoveis">Imóveis</a></p>
+      <p><a href="formulario.html">Quero meu imóvel</a></p>
+    </div>
     <p class="aviso">Valores, condições e disponibilidade dos imóveis são confirmados pelo corretor no momento do atendimento. As respostas do formulário não são armazenadas neste site: ficam no seu aparelho e vão direto para o WhatsApp do Carlos quando você envia.</p>
   </div>
 </footer>
