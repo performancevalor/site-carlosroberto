@@ -23,7 +23,7 @@ Marinho `#10213A`, areia `#C9A25D`, areia clara `#F5F1EA`. Libre Baskerville (t�
 
 ## Mídia
 - Fotos do Carlos, de `MATERIAIS\IMAGENS` do cliente: recorte sem fundo `30.png` ("Quem vai te atender", em arco), `03`, `09`, `10` e `12` (fotos de atendimento). Cada foto aparece uma vez. As fotos 09 e 10 mostram clientes e uma colega: confirmar autorização.
-- Vídeos do acervo `02-CONTEÚDOS\MATERIAIS\I.A\PROJETOS\IMOBILIÁRIO`: capa = AMBIENTES 35; vitrine = AMBIENTES 01, 11, 12, 13, 20 e 32; "Como funciona" = PESSOAS 12; fechamento e painel do formulário = PESSOAS 02. Comprimidos para web (540 a 720 px, sem áudio), tocam só quando aparecem na tela.
+- Vídeos do acervo `02-CONTEÚDOS\MATERIAIS\I.A\PROJETOS\IMOBILIÁRIO`: capa = AMBIENTES 35; vitrine = AMBIENTES 01, 11, 12, 13, 20 e 32; "Como funciona" = AMBIENTES 70 (planta azul que vira maquete); fechamento e painel do formulário = PESSOAS 02. Comprimidos para web (540 a 720 px, sem áudio), tocam só quando aparecem na tela.
 - Tipos de imóvel: imagens AMBIENTES 16, 30, 62, 100 e 106.
 - Tudo do acervo é ambientação (imagens e vídeos gerados), não imóveis nem clientes do Carlos. Sem rótulo de IA no site e nada apresentado como trabalho feito por ele.
 
